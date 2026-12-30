@@ -1,6 +1,6 @@
 import TaskItem from './TaskItem.jsx'
 
-function TaskList({ userTasks, onToggleTask })
+function TaskList({ userTasks, onToggleTask, onDeleteTask })
 {
     return(
         
@@ -8,7 +8,7 @@ function TaskList({ userTasks, onToggleTask })
 
             {/* IF THERE IS NO TASK INSIDE THE USERTASKS ARRAY. */}
             {(!userTasks || userTasks.length === 0) && (
-                <p className='text-xl text-center text-red-500 bg-red-200 px-4 py-2 rounded-md shadow-sm'>No Tasks Added!</p>
+                <p className='text-xl text-center text-gray-500 bg-violet-200 px-4 py-6 rounded-md shadow-sm'>No Tasks Added!</p>
             )}
 
             {/* IF USERTASKS ARRAY CONTAINS TASK OR MULTIPLE TASKS INSIDE IT. */}
@@ -18,6 +18,7 @@ function TaskList({ userTasks, onToggleTask })
                     task={userTask}
                     index={index}
                     onToggleTask={onToggleTask}
+                    onDeleteTask={onDeleteTask}
                 />
             ))}
 

@@ -30,6 +30,16 @@ function App() {
     );
   };
 
+  // TASK DELETION FUNCTIONALITY.
+  const handleDeleteTask = (taskId) => {
+      
+    setTasks((prevTasks) =>
+
+      prevTasks.filter((task) => task.id !== taskId)
+
+    );
+  };
+
   const totalTasks = tasks.length;
 
   const completedTasks = tasks.filter((task)=> task.completed).length;
@@ -177,7 +187,7 @@ function App() {
               Your tasks will appear here.
             </p> */}
 
-            <TaskList userTasks={tasks} onToggleTask={handleToggleTask} />
+            <TaskList userTasks={tasks} onToggleTask={handleToggleTask} onDeleteTask={handleDeleteTask} />
 
           </section>
 
